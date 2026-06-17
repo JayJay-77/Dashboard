@@ -1,0 +1,6 @@
+{
+  "name": "Superhero Command Center",
+  "description": "A beautifully polished, front-end only superhero themed admin dashboard inspired by the Odin Project, built with vanilla HTML, CSS Grid, and subtle CSS transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

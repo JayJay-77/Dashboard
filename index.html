@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S.H.I.E.L.D. Command Center Dashboard</title>
+    <!-- Linking Vanilla Styling Sheet -->
+    <link rel="stylesheet" href="/styles.css" />
+    <!-- Reference JavaScript Enhancements -->
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <!-- Main Grid Dashboard Container -->
+    <div class="dashboard-container">
+      
+      <!--========================================= 
+          LEFT SIDEBAR COMPONENT (NAVIGATION)
+          =========================================-->
+      <aside id="sidebar">
+        <!-- Logo Brand Header -->
+        <div id="sidebar-brand">
+          <div class="brand-icon-wrapper">
+            <svg class="brand-icon-svg" viewBox="0 0 24 24">
+              <!-- Custom Stylized Winged Shield Logo -->
+              <path d="M12 2L4 5v6c0 5.52 4.48 10 8 11 3.52-1 8-5.48 8-11V5l-8-3z" />
+              <path d="M12 6l3 3.5-1.5 1.5M12 6L9 9.5l1.5 1.5" />
+              <line x1="12" y1="6" x2="12" y2="17" />
+            </svg>
+          </div>
+          <div class="brand-name">
+            S.H.I.E.L.D.
+            <span>Command Center</span>
+          </div>
+        </div>
+
+        <!-- Divided Navigation Menus -->
+        <div class="nav-menu-wrapper">
+          
+          <!-- Menu Group 1: General Tactical Links -->
+          <nav class="nav-section">
+            <h4 class="nav-section-title">Operations</h4>
+            <ul class="nav-list" id="nav-primary">
+              <li>
+                <a href="#home" class="nav-item-link active" id="nav-home">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="3" width="7" height="9" />
+                    <rect x="14" y="3" width="7" height="5" />
+                    <rect x="14" y="12" width="7" height="9" />
+                    <rect x="3" y="16" width="7" height="5" />
+                  </svg>
+                  <span>Matrix HQ</span>
+                </a>
+              </li>
+              <li>
+                <a href="#profile" class="nav-item-link" id="nav-profile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  <span>Missions Roster</span>
+                </a>
+              </li>
+              <li>
+                <a href="#messages" class="nav-item-link" id="nav-messages">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  <span>Comms Feed</span>
+                </a>
+              </li>
+              <li>
+                <a href="#history" class="nav-item-link" id="nav-history">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>Archive Logs</span>
+                </a>
+              </li>
+              <li>
+                <a href="#tasks" class="nav-item-link" id="nav-tasks">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                  </svg>
+                  <span>Tactical Tasks</span>
+                </a>
+              </li>
+              <li>
+                <a href="#communities" class="nav-item-link" id="nav-communities">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+                  </svg>
+                  <span>Global Sectors</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Menu Group 2: Support & Settings -->
+          <nav class="nav-section">
+            <h4 class="nav-section-title">Support Matrix</h4>
+            <ul class="nav-list" id="nav-secondary">
+              <li>
+                <a href="#settings" class="nav-item-link" id="nav-settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                  <span>Adjustments</span>
+                </a>
+              </li>
+              <li>
+                <a href="#support" class="nav-item-link" id="nav-support">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                  </svg>
+                  <span>HQ Liaison</span>
+                </a>
+              </li>
+              <li>
+                <a href="#privacy" class="nav-item-link" id="nav-privacy">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <span>Encrypted Channel</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Sidebar Quick Core Telemetry -->
+        <div id="sidebar-footer">
+          <div class="sidebar-status-title">System Status</div>
+          <div class="sidebar-status-item">
+            <span class="status-label">Grid Connect</span>
+            <span class="status-value"><span class="status-dot pulsing"></span>Online</span>
+          </div>
+          <div class="sidebar-status-item">
+            <span class="status-label">Core Threat</span>
+            <span class="status-value" style="color: var(--threat-alpha)">ALPHA</span>
+          </div>
+        </div>
+      </aside>
+
+      <!--========================================= 
+          TOP HEADER COMPONENT (BAR CONTROLS)
+          =========================================-->
+      <header id="header">
+        
+        <!-- Row 1: Search & Alerts & mini Profile -->
+        <div class="header-row-top">
+          <!-- Mobile Toggle Hamburger Menu -->
+          <button id="sidebar-toggle" aria-label="Toggle Navigation Sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <!-- Search Form Container -->
+          <div id="search-container">
+            <svg class="search-icon" id="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search active missions, codenames, sectors..." />
+          </div>
+
+          <!-- Actions & Mini User profile -->
+          <div class="header-actions">
+            <!-- Notifications Glow Bell -->
+            <div class="notify-btn-wrapper">
+              <button class="header-icon-btn" id="notification-bell" aria-label="HQ Alerts Dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </button>
+              <span id="notification-badge">3</span>
+
+              <!-- Notification Lists Drawer Overlay -->
+              <div id="notification-drawer">
+                <div class="drawer-header">
+                  <h4>Intelligence alerts</h4>
+                  <button class="drawer-btn-clear" id="drawer-btn-clear">Clear All</button>
+                </div>
+                <div class="drawer-list">
+                  <div class="drawer-item">
+                    <span class="drawer-dot"></span>
+                    <div>
+                      <strong>[SEC_ALERT] Portal Breach</strong>
+                      <p>Gamma leak detected in portal chamber sector B9.</p>
+                    </div>
+                  </div>
+                  <div class="drawer-item">
+                    <span class="drawer-dot"></span>
+                    <div>
+                      <strong>[ROSTER_INFO] Fury Out</strong>
+                      <p>Director Fury left for orbital station communication.</p>
+                    </div>
+                  </div>
+                  <div class="drawer-item">
+                    <span class="drawer-dot"></span>
+                    <div>
+                      <strong>[SATELLITE] Scan complete</strong>
+                      <p>Sect-4 radar sweep reports structural integrity: 100%.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini User profile widget -->
+            <div class="welcome-info-card" id="user-profile-small">
+              <div class="avatar-small-wrapper">
+                <!-- Golden Eagle Winged Crest Avatar -->
+                <svg class="avatar-svg-placeholder" viewBox="0 0 24 24">
+                  <path d="M12 2L2 22l10-6 10 6L12 2zm0 3.7l6.7 13.5-6.7-4-6.7 4L12 5.7z" />
+                </svg>
+              </div>
+              <span class="user-name-small">Director Stark</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Large Greeting & Dynamic Buttons -->
+        <div class="header-row-bottom">
+          <div class="welcome-info-card" id="user-profile-large">
+            <div class="avatar-large-wrapper">
+              <!-- Golden Eagle large Crest -->
+              <svg class="avatar-large-svg" viewBox="0 0 24 24">
+                <path d="M12 2L2 22l10-6 10 6L12 2zm0 3.7l6.7 13.5-6.7-4-6.7 4L12 5.7z" />
+              </svg>
+            </div>
+            <div class="welcome-text-container">
+              <div class="welcome-greet">Command Console</div>
+              <h2 class="welcome-headline">
+                Welcome back, Tony Stark <span class="username-tag">@ironman</span>
+              </h2>
+            </div>
+          </div>
+
+          <!-- Strategic Operational Action Docks (CTA buttons) -->
+          <div class="cta-buttons-wrapper">
+            <button class="btn-command primary" id="btn-deploy-team">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Deploy Team
+            </button>
+            <button class="btn-command secondary" id="btn-signal-beacon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+              Signal Beacon
+            </button>
+            <button class="btn-command secondary" id="btn-transmit-intel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <polyline points="16 6 12 2 8 6"></polyline>
+                <line x1="12" y1="2" x2="12" y2="15"></line>
+              </svg>
+              Transmit Intel
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Backdrop for Mobile Navigation Slide-outs -->
+      <div id="sidebar-backdrop"></div>
+
+      <!--========================================= 
+          MAIN CONTENT DASHBOARD GRID (2-COLUMNS)
+          =========================================-->
+      <main id="main-content">
+        
+        <!--========================================= 
+            LEFT SECTION: ACTIVE MISSIONS PROJECTS GRID
+            =========================================-->
+        <section class="grid-column-left">
+          
+          <div class="main-section-header">
+            <h3 class="section-headline">Active Field Operations</h3>
+            <!-- Cosmetic Status sorting controls -->
+            <div class="missions-filter-bar">
+              <button class="filter-pill active" data-threat="all">All Threats</button>
+              <button class="filter-pill" data-threat="alpha" style="border-right-color: var(--threat-alpha)">Alpha (Critical)</button>
+              <button class="filter-pill" data-threat="beta" style="border-right-color: var(--threat-beta)">Beta (Moderate)</button>
+              <button class="filter-pill" data-threat="gamma" style="border-right-color: var(--threat-gamma)">Gamma (Low)</button>
+            </div>
+          </div>
+
+          <!-- Grid of 6 Tactical Mission Cards -->
+          <div id="missions-container">
+            
+            <!-- Mission 1: Pegasus (Threat: Alpha - Crimson) -->
+            <article class="mission-card" id="mission-pegasus-card" data-threat="alpha">
+              <div class="card-title-container">
+                <div class="card-meta-row">
+                  <span class="mission-id-tag">Op #PEG-704</span>
+                  <span class="threat-badge">Alpha Level</span>
+                </div>
+                <div class="card-title-group">
+                  <h3>Project Pegasus</h3>
+                </div>
+              </div>
+              <p class="mission-description">
+                Harnessing cosmic cube sub-atomic particles in a localized vacuum chamber. Vacuum stabilizers reporting 8% fluctuation. Monitoring thermal variance in containment unit B.
+              </p>
+              <div class="card-footer-controls">
+                <span class="mission-sector">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <path d="M2 12h20"></path>
+                  </svg>
+                  Sector 7 (Exotic Lab)
+                </span>
+                <div class="card-actions-dock">
+                  <button class="action-trigger" aria-label="Mark Priority">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Toggle Surveillance Scanner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Share Tactical Map">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <circle cx="18" cy="5" r="3"></circle>
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="19" r="3"></circle>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mission 2: Ultron Preventatives (Threat: Alpha - Crimson) -->
+            <article class="mission-card" id="mission-ultron-card" data-threat="alpha">
+              <div class="card-title-container">
+                <div class="card-meta-row">
+                  <span class="mission-id-tag">Op #ULT-029</span>
+                  <span class="threat-badge">Alpha Level</span>
+                </div>
+                <div class="card-title-group">
+                  <h3>Ultron Sentinel Firewall</h3>
+                </div>
+              </div>
+              <p class="mission-description">
+                Upgrading global neural network firewalls to isolate rogue synthetic heuristic code remnants in decommissioned Sokovia hubs. Isolators currently holding network buffers.
+              </p>
+              <div class="card-footer-controls">
+                <span class="mission-sector">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <path d="M2 12h20"></path>
+                  </svg>
+                  Sokovia Network Matrix
+                </span>
+                <div class="card-actions-dock">
+                  <button class="action-trigger" aria-label="Mark Priority">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Toggle Surveillance Scanner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Share Tactical Map">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <circle cx="18" cy="5" r="3"></circle>
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="19" r="3"></circle>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mission 3: Bifrost Temporal Scan (Threat: Gamma - Blue) -->
+            <article class="mission-card" id="mission-bifrost-card" data-threat="gamma">
+              <div class="card-title-container">
+                <div class="card-meta-row">
+                  <span class="mission-id-tag">Op #BIF-900</span>
+                  <span class="threat-badge">Gamma Level</span>
+                </div>
+                <div class="card-title-group">
+                  <h3>Operation Bifrost</h3>
+                </div>
+              </div>
+              <p class="mission-description">
+                Scanning trans-dimensional wormhole energy spikes in Sector 4 (New Asgard). Spatial alignment looks normal, telemetry showing standard gravity fluctuations. No rogue entry scanned.
+              </p>
+              <div class="card-footer-controls">
+                <span class="mission-sector">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <path d="M2 12h20"></path>
+                  </svg>
+                  New Asgard Orbit
+                </span>
+                <div class="card-actions-dock">
+                  <button class="action-trigger" aria-label="Mark Priority">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Toggle Surveillance Scanner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Share Tactical Map">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <circle cx="18" cy="5" r="3"></circle>
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="19" r="3"></circle>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mission 4: Atlantis Liaison (Threat: Beta - Gold) -->
+            <article class="mission-card" id="mission-atlantis-card" data-threat="beta">
+              <div class="card-title-container">
+                <div class="card-meta-row">
+                  <span class="mission-id-tag">Op #ATL-104</span>
+                  <span class="threat-badge">Beta Level</span>
+                </div>
+                <div class="card-title-group">
+                  <h3>Atlantis Deepsea Liaison</h3>
+                </div>
+              </div>
+              <p class="mission-description">
+                Setting deepocean seismic sonic relays to protect migration lanes from rogue marine drills. Liaison team reports productive talks with Atlantis deepsea delegates.
+              </p>
+              <div class="card-footer-controls">
+                <span class="mission-sector">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <path d="M2 12h20"></path>
+                  </svg>
+                  Marianas Trench Deep
+                </span>
+                <div class="card-actions-dock">
+                  <button class="action-trigger" aria-label="Mark Priority">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Toggle Surveillance Scanner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Share Tactical Map">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <circle cx="18" cy="5" r="3"></circle>
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="19" r="3"></circle>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mission 5: Vibranium satellite (Threat: Beta - Gold) -->
+            <article class="mission-card" id="mission-vibranium-card" data-threat="beta">
+              <div class="card-title-container">
+                <div class="card-meta-row">
+                  <span class="mission-id-tag">Op #VIB-881</span>
+                  <span class="threat-badge">Beta Level</span>
+                </div>
+                <div class="card-title-group">
+                  <h3>Vibranium Shielding Array</h3>
+                </div>
+              </div>
+              <p class="mission-description">
+                Upgrading satellite networks with shock absorption kinetic hulls. Engineering tests show 94% kinetic dissipation on projectile impact tests in orbit.
+              </p>
+              <div class="card-footer-controls">
+                <span class="mission-sector">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <path d="M2 12h20"></path>
+                  </svg>
+                  Wakanda Aerospace
+                </span>
+                <div class="card-actions-dock">
+                  <button class="action-trigger" aria-label="Mark Priority">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Toggle Surveillance Scanner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Share Tactical Map">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <circle cx="18" cy="5" r="3"></circle>
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="19" r="3"></circle>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mission 6: Cerebro Matrix (Threat: Gamma - Blue) -->
+            <article class="mission-card" id="mission-cerebro-card" data-threat="gamma">
+              <div class="card-title-container">
+                <div class="card-meta-row">
+                  <span class="mission-id-tag">Op #CER-335</span>
+                  <span class="threat-badge">Gamma Level</span>
+                </div>
+                <div class="card-title-group">
+                  <h3>Cerebro Node Calibration</h3>
+                </div>
+              </div>
+              <p class="mission-description">
+                Recalibrating Cerebro signal wave filters in Westchester core. Boosts mental signal sensitivity by 14% and reduces background mental static in active scans. Standard lock holds.
+              </p>
+              <div class="card-footer-controls">
+                <span class="mission-sector">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <path d="M2 12h20"></path>
+                  </svg>
+                  Xavier's Westchester Base
+                </span>
+                <div class="card-actions-dock">
+                  <button class="action-trigger" aria-label="Mark Priority">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Toggle Surveillance Scanner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                  <button class="action-trigger" aria-label="Share Tactical Map">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <circle cx="18" cy="5" r="3"></circle>
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="19" r="3"></circle>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!--========================================= 
+            RIGHT SECTION: FEEDS AND ROSTERS (TRENDING)
+            =========================================-->
+        <section class="grid-column-right">
+          
+          <!-- Announcements Column Part -->
+          <div class="grouped-item-column">
+            <div class="main-section-header">
+              <h3 class="section-headline">Intel briefings</h3>
+            </div>
+            
+            <div id="announcements-container">
+              <div class="briefings-list">
+                
+                <!-- Briefing 1 -->
+                <article class="briefing-item">
+                  <div class="briefing-meta-row">
+                    <span class="briefing-timestamp">T-MINUS 04:12 • UTC</span>
+                    <span class="briefing-security-level high">ALPHA</span>
+                  </div>
+                  <h4 class="briefing-title">Solar Flare Warning</h4>
+                  <p class="briefing-body">
+                    Severe solar storm sweeping planet magnetosphere. All shield systems in active satellite lines adjusted to standard defensive shock postures.
+                  </p>
+                </article>
+
+                <!-- Briefing 2 -->
+                <article class="briefing-item">
+                  <div class="briefing-meta-row">
+                    <span class="briefing-timestamp">T-MINUS 07:44 • UTC</span>
+                    <span class="briefing-security-level medium">BETA</span>
+                  </div>
+                  <h4 class="briefing-title">Cybernetic Remnant Found</h4>
+                  <p class="briefing-body">
+                    Rogue cybernetic signals active near lower Manhattan network switches. Agent teams swept area; secure switchbox seals installed.
+                  </p>
+                </article>
+
+                <!-- Briefing 3 -->
+                <article class="briefing-item">
+                  <div class="briefing-meta-row">
+                    <span class="briefing-timestamp">T-MINUS 12:20 • UTC</span>
+                    <span class="briefing-security-level low">GAMMA</span>
+                  </div>
+                  <h4 class="briefing-title">Hydra Reliquaries Guarded</h4>
+                  <p class="briefing-body">
+                    All historical threat inventories moved safely to secure S.H.I.E.L.D. vaults underneath Sector 6 HQ buffers. Status: secure.
+                  </p>
+                </article>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Trending Column Part -->
+          <div class="grouped-item-column">
+            <div class="main-section-header">
+              <h3 class="section-headline">Tactical Roster</h3>
+            </div>
+
+            <div id="roster-container">
+              <div class="roster-list">
+                
+                <!-- Hero 1 -->
+                <div class="roster-item" data-status="active">
+                  <div class="roster-avatar-wrapper">
+                    <!-- Spider logo vector representation -->
+                    <svg class="roster-avatar-svg" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="2" x2="12" y2="22" />
+                      <line x1="2" y1="12" x2="22" y2="12" />
+                      <path d="M12 12c2.5-4 2.5-4 5-5" />
+                      <path d="M12 12c-2.5-4-2.5-4-5-5" />
+                      <path d="M12 12c2.5 4 2.5 4 5 5" />
+                      <path d="M12 12c-2.5 4-2.5 4-5 5" />
+                    </svg>
+                  </div>
+                  <div class="roster-info">
+                    <span class="roster-handle">@spidey</span>
+                    <span class="roster-mission-name">Patrolling Zone 4 (Queens)</span>
+                  </div>
+                  <span class="roster-status-badge">STANDBY</span>
+                </div>
+
+                <!-- Hero 2 -->
+                <div class="roster-item" data-status="mission">
+                  <div class="roster-avatar-wrapper">
+                    <!-- Captain shield vector -->
+                    <svg class="roster-avatar-svg" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10" />
+                      <circle cx="12" cy="12" r="6" />
+                      <polygon points="12 9 13.5 11.5 16 12 14.2 13.7 14.6 16 12 14.8 9.4 16 9.8 13.7 8 12 10.5 11.5" fill="currentColor" />
+                    </svg>
+                  </div>
+                  <div class="roster-info">
+                    <span class="roster-handle">@cap_rogers</span>
+                    <span class="roster-mission-name">Securing Sokovia Hub Remnants</span>
+                  </div>
+                  <span class="roster-status-badge">DEPLOYED</span>
+                </div>
+
+                <!-- Hero 3 -->
+                <div class="roster-item" data-status="active">
+                  <div class="roster-avatar-wrapper">
+                    <!-- Widow hour Glass vector -->
+                    <svg class="roster-avatar-svg" viewBox="0 0 24 24">
+                      <polygon points="6 2 18 2 12 12 6 2" />
+                      <polygon points="6 22 18 22 12 12 6 22" fill="currentColor" />
+                    </svg>
+                  </div>
+                  <div class="roster-info">
+                    <span class="roster-handle">@blackwidow</span>
+                    <span class="roster-mission-name">Analyzing Hydra Switchboxes</span>
+                  </div>
+                  <span class="roster-status-badge">STANDBY</span>
+                </div>
+
+                <!-- Hero 4 -->
+                <div class="roster-item" data-status="away">
+                  <div class="roster-avatar-wrapper">
+                    <!-- Thor Hammer stylized representation -->
+                    <svg class="roster-avatar-svg" viewBox="0 0 24 24">
+                      <rect x="9" y="4" width="6" height="10" rx="1" />
+                      <line x1="12" y1="14" x2="12" y2="20" />
+                      <circle cx="12" cy="21" r="1" />
+                    </svg>
+                  </div>
+                  <div class="roster-info">
+                    <span class="roster-handle">@odinson</span>
+                    <span class="roster-mission-name">Offworld - Trans-Bifrost</span>
+                  </div>
+                  <span class="roster-status-badge">BIO-HOLD</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </main>
+
+      <!--========================================= 
+          MODAL: DEPLOY STRIKE TEAM (NON-CRUD FORM)
+          =========================================-->
+      <div id="deploy-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 id="modal-title">Deploy Strike Force</h3>
+            <button class="modal-close-trigger" id="modal-close-trigger" aria-label="Close Deploy Dialog">&times;</button>
+          </div>
+          <form id="deploy-mission-form">
+            <div class="modal-body">
+              
+              <div class="form-group-info">
+                <label for="form-mission-name">Operation Name</label>
+                <input type="text" id="form-mission-name" placeholder="e.g. Operation Sovereign Shield" required />
+              </div>
+
+              <div class="form-group-grid">
+                <div class="form-group-info">
+                  <label for="form-strike-leader">Strike Force Leader</label>
+                  <select id="form-strike-leader" required>
+                    <option value="Captain Rogers">Captain Rogers</option>
+                    <option value="Black Widow">Black Widow</option>
+                    <option value="Spider-Man">Spider-Man</option>
+                    <option value="Director Stark">Director Stark</option>
+                  </select>
+                </div>
+                <div class="form-group-info">
+                  <label for="form-threat-level">Threat Clearance</label>
+                  <select id="form-threat-level">
+                    <option value="alpha">Alpha (Critical)</option>
+                    <option value="beta">Beta (Moderate)</option>
+                    <option value="gamma">Gamma (Low)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group-info">
+                <label for="form-mission-desc">Strategic brief</label>
+                <textarea id="form-mission-desc" placeholder="Specify tactical directives..." rows="3"></textarea>
+              </div>
+
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn-command secondary" id="btn-cancel-deploy">Cancel</button>
+              <button type="submit" class="btn-command primary" style="background-color: var(--threat-alpha)">Dispatch Team</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Dock holder for incoming alert toasts -->
+      <div id="alert-toast-dock"></div>
+
+    </div>
+  </body>
+</html>
